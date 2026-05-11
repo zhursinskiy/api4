@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+    }
+
+    #container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        height: 100vh;
+    }
+
+    p {
+        font-size: 10px;
+    }
+
+    .general {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        background-color: cadetblue;
+        border-radius: 10px;
+        padding: 20px;
+    }
+</style>
+
+<body>
+    <div id="container">
+        <div class="general">
+            <button id="button">Show Book</button>
+        </div>
+    </div>
+</body>
+<script>
+    const url = 'https://api.jikan.moe/v4/random/anime';
+    const stg = document.getElementById("stg");
+    const span = document.getElementById("span");
+    const btn = document.getElementById("button");
+    const general = document.querySelector(".general")
+    async function addAnimePhoto() {
+        const response = await fetch(url);
+        const data = await response.json();
+        console.log(data)
+        general.innerHTML = `
+            <img id="photo" src="${data.data.images.jpg.image_url}" alt="" style="width: 300px;">
+            <strong id="stg">${data.data.title_japanese}</strong>
+            <span id="span">Участников: ${data.data.members}</span>
+            <button id="button">Show Book</button>`;
+        document.getElementById("button").addEventListener("click", addAnimePhoto);
+    }
+    btn.addEventListener("click", addAnimePhoto)
+</script>
+
+</html>
